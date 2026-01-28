@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  profile   UserProfile?
+  createdAt DateTime @default(now())
+}
+
+model UserProfile{
+  id        String    @id
+  user      User      @relation(fields: [id], references: [id],onDelete: Cascade)
+  cities    Json 
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+}
+
+
